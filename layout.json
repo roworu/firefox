@@ -2,10 +2,10 @@
   "placements": {
     "nav-bar": [
       "treestyletab_piro_sakura_ne_jp-browser-action",
-      "back-button",
-      "forward-button",
       "customizableui-special-spring1",
       "vertical-spacer",
+      "back-button",
+      "forward-button",
       "stop-reload-button",
       "urlbar-container",
       "customizableui-special-spring2",

@@ -54,10 +54,8 @@
   z-index: 1;
 }
 
-/* Hide nav buttons, urlbar extras and the context menu's icon row */
+/* Hide urlbar extras and the context menu's icon row */
 
-#back-button,
-#forward-button,
 #tracking-protection-icon-container,
 #identity-box[pageproxystate="invalid"],
 #star-button-box,

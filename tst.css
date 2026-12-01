@@ -1,33 +1,12 @@
-/* Tree Style Tab user styles for its proton theme. firefox can't load this file itself,
-   install.sh hands it to TST through policies.json */
+/* Tree Style Tab user styles for its nova style, which follows firefox's own nova tab colors, icons and hover.
+   install.sh hands this file to TST through policies.json, firefox can't load it itself */
 
-/* Tab bar in the firefox toolbar color, active tab a shade darker. proton redefines
-   these on the elements themselves on linux (inverted menu colors), so set them there too or the
-   inherited ones lose */
+/* Transparent tab bar, so the sidebar color comes from firefox's #sidebar-box and can't drift from it.
+   Taller tabs, about as tall as the nav-bar, tst sizes a tab from its vertical padding */
 
-:root.sidebar,
-:root.sidebar #background,
-:root.sidebar tab-item-substance,
-:root.sidebar .after-tabs button,
-:root.sidebar .after-tabs [role="button"],
-:root.sidebar #subpanel-selector-anchor {
-  --bar: light-dark(white, color-mix(in srgb, -moz-dialog 85%, white));
-  --tab-hover: color-mix(in srgb, -moz-dialogtext 6%, var(--bar));
-  --tabbar-bg: var(--bar) !important;
-  --tab-surface-active: color-mix(in srgb, -moz-dialogtext 12%, var(--bar)) !important;
-  --tab-border-radius-size: 8px !important;
-  --tab-text-regular: -moz-dialogtext !important;
-  --tab-text-active: -moz-dialogtext !important;
-}
-
-/* macos -moz-dialog is near black in dark mode, firefox's own dark toolbar is blue tinted #2b2a33 */
-:root.platform-mac.sidebar,
-:root.platform-mac.sidebar #background,
-:root.platform-mac.sidebar tab-item-substance,
-:root.platform-mac.sidebar .after-tabs button,
-:root.platform-mac.sidebar .after-tabs [role="button"],
-:root.platform-mac.sidebar #subpanel-selector-anchor {
-  --bar: light-dark(white, #2b2a33);
+:root.sidebar {
+  --tabbar-bg: transparent !important;
+  --tab-vertical-padding: 0.575em !important;
 }
 
 #background::after {
@@ -46,38 +25,8 @@ tab-sound-button {
   display: none !important;
 }
 
-/* Closebox only on hover, proton keeps it on the active tab too */
+/* Closebox only when the cursor is on it. opacity, not display, so it still takes the hover */
 
-tab-item-substance.active:not(:hover) tab-closebox {
-  display: none !important;
-}
-
-/* Flat tabs like chrome: no shadow or outline on the active tab, solid hover instead of proton's faint overlay */
-
-tab-item-substance.active .background {
-  box-shadow: none !important;
-  outline: none !important;
-}
-
-tab-item-substance:not(.active):hover .background:not(.base) {
-  background: var(--tab-hover) !important;
-  opacity: 1 !important;
-}
-
-/* Chrome's thin close x in a round hover circle */
-
-tab-closebox::before {
-  border-radius: 50% !important;
-}
-
-tab-closebox::after {
-  background: var(--tab-text) !important;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7m0-7l-7 7' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% !important;
-}
-
-/* Chrome's thin plus on the new tab button */
-
-.newtab-button .label::before {
-  background: var(--tab-text) !important;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3v10M3 8h10' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% !important;
+tab-closebox:not(:hover) {
+  opacity: 0 !important;
 }

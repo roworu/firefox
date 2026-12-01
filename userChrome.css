@@ -29,11 +29,18 @@
   box-shadow: none !important;
 }
 
-/* Use toolbar color instead of gtk sidebar color, which is too dark on light themes */
+/* Opaque sidebar color, tst's tab bar is transparent and shows it. nova's own toolbar color is translucent and the
+   gtk sidebar color is too dark on light themes */
 
 #sidebar-box {
-  --sidebar-background-color: var(--toolbar-background-color);
+  --sidebar-background-color: light-dark(white, color-mix(in srgb, -moz-dialog 85%, white));
   padding: 0 !important;
+}
+
+@media (-moz-platform: macos) {
+  #sidebar-box {
+    --sidebar-background-color: light-dark(white, #2b2a33);
+  }
 }
 
 /* Tst sidebar can shrink to just favicons, firefox's own minimum is 14em; no width here so the splitter's inline width can resize it */

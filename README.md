@@ -35,7 +35,6 @@ its old value whole, other policies stay.
 | Pref | Value | Why |
 | --- | --- | --- |
 | `toolkit.legacyUserProfileCustomizations.stylesheets` | `true` | load `userChrome.css` and `userContent.css` |
-| `browser.nova.enabled` | `false` | keep the classic ui |
 | `browser.compactmode.show` | `true` | allow compact density |
 | `browser.uidensity` | `1` | compact density |
 | `sidebar.visibility` | `"hide-launcher"` | no sidebar launcher strip |
@@ -105,7 +104,7 @@ Locked through `policies.json`, so they can't be changed in TST's options:
 
 | Setting | Value |
 | --- | --- |
-| `style` | `"proton"` |
+| `style` | `"nova"` |
 | `animation` | `false` |
 | `autoCollapseExpandSubtreeOnAttach` | `false` |
 | `autoCollapseExpandSubtreeOnSelect` | `false` |
@@ -191,9 +190,9 @@ Edit the repo, never the installed copies, the next run overwrites them. Keep th
   css is in `browser/omni.ja` under `chrome/browser/skin/classic/browser/`, e.g. `sidebar.css`.
 - **TST sidebar (`tst.css`):** `about:debugging` > This Firefox > Tree Style Tab > Inspect, then select the
   sidebar document. TST's styles are in its xpi under `sidebar/styles/`: `base.css` for everything,
-  `proton/proton.css` for the theme used here. Most colors are variables (`--tab-surface-active`,
-  `--tabbar-bg`, ...), set those before overriding properties. Proton sets some variables on the elements
-  themselves, so set them on the same elements (see the first rule in `tst.css`).
+  `nova/nova.css` for the theme used here. Most colors are variables (`--tab-surface-active`,
+  `--tabbar-bg`, ...), set those before overriding properties. The style may set some variables on the elements
+  themselves, so set them on the same elements.
 - TST's own rules have low specificity but some use `!important`, so overrides here use `!important`.
 - `tst.css` goes to TST base64 encoded in 8 slots of 6144 chars, so it must stay under about 36kb;
   `install.sh` stops if it doesn't fit.
@@ -211,4 +210,4 @@ Edit the repo, never the installed copies, the next run overwrites them. Keep th
   - `about:config` shows the prefs, values from `user.js` show as modified.
   - TST options show the settings from `policies.json`; its user style sheet box shows `tst.css`.
   - uBO dashboard > Filter lists shows the selected lists.
-- Check light and dark themes, colors here are derived from system colors (`-moz-dialog`, `-moz-dialogtext`).
+- Check light and dark themes, the sidebar color in `userChrome.css` is the only color set here, TST follows it.

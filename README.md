@@ -21,7 +21,7 @@ On Windows run `install.ps1 [-ProfileDir <dir>]` instead, from PowerShell as adm
 | `user-overrides.js`, `layout.json`, on kde `user-overrides-kde.js` | `<profile>/user.js` | appended to Betterfox and Smoothfox scrolling, firefox applies `user.js` on every start; the layout becomes `browser.uiCustomization.state` |
 | `policies.json`, on kde `policies-kde.json` | `/etc/firefox/policies/` (linux), `Firefox.app/Contents/Resources/distribution/` (macos), `C:\Program Files\Mozilla Firefox\distribution\` (windows), the flatpak `systemconfig` extension | policies are per install not per profile; they install extensions and hand settings to them; `tst.css` is added to TST's settings on install |
 
-Existing files get a `.bak` copy once, so reruns never overwrite the original. `user.js` is rebuilt every run to
+Existing files (not `user.js`) get a `.bak` copy once, so reruns never overwrite the original. `user.js` is rebuilt every run to
 pick up the latest Betterfox. An existing `policies.json` is merged with `jq`: each policy written here replaces
 its old value whole, other policies stay.
 

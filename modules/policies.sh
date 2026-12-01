@@ -49,25 +49,9 @@ install_policies() {
   sudo chmod 644 "$policies"
 }
 
-# drops only the entries install_policies wrote, other policies stay
+# puts the original policies.json back from the first backup, or deletes it if there was none
 uninstall_policies() {
   policies_path
-  [[ -f $policies ]] || return 0
-  build_base
-  jq -s '.[0].policies as $t | .[1]
-    | .policies |= (
-        reduce ($t | del(.ExtensionSettings, .["3rdparty"]) | keys[]) as $k (.; del(.[$k]))
-        | reduce (($t.ExtensionSettings // {}) | keys[]) as $k (.; del(.ExtensionSettings[$k]))
-        | reduce (($t["3rdparty"].Extensions // {}) | keys[]) as $k (.; del(.["3rdparty"].Extensions[$k]))
-        | if .ExtensionSettings == {} then del(.ExtensionSettings) else . end
-        | if .["3rdparty"].Extensions == {} then del(.["3rdparty"].Extensions) else . end
-        | if .["3rdparty"] == {} then del(.["3rdparty"]) else . end)' \
-    "$tmp/base.json" "$policies" > "$tmp/policies.json"
-  echo "removing the theme's policies from $policies (needs sudo)"
-  if [[ $(jq '.policies == {}' "$tmp/policies.json") == true ]]; then
-    sudo rm -f "$policies" "$policies.bak"
-  else
-    sudo cp "$tmp/policies.json" "$policies"
-    sudo chmod 644 "$policies"
-  fi
+  echo "restoring $policies (needs sudo)"
+  if [[ -f $policies.bak ]]; then sudo mv "$policies.bak" "$policies"; else sudo rm -f "$policies"; fi
 }

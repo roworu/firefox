@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remove what install.sh set up: restores or deletes the css and user.js, and takes the theme's entries out of policies.json.
+# Reset firefox to stock after install.sh: restores or deletes the css and policies.json, removes user.js and the prefs it set.
 # usage: ./uninstall.sh [profile-dir], without one it updates an existing install or asks which profile
 set -euo pipefail
 
@@ -14,4 +14,4 @@ uninstall_userjs
 uninstall_policies
 
 echo
-echo "done, restart firefox. prefs already saved in prefs.js stay until reset in about:config."
+echo "done, restart firefox. extensions the policy installed stay until you remove them in about:addons."

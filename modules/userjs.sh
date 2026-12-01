@@ -22,7 +22,6 @@ install_userjs() {
   grep -ho '^user_pref("[^"]*",' "${overrides[@]}" "$tmp/layout.js" > "$tmp/ours"
 
   local js=$profile/user.js
-  [[ -f $js && ! -f $js.bak ]] && cp "$js" "$js.bak"
   {
     { cat "$tmp/user.js"; echo; echo "// smoothfox: natural smooth scrolling"; cat "$tmp/smooth.js"; } \
       | grep -Fv -f "$tmp/ours" || true
@@ -31,6 +30,16 @@ install_userjs() {
   } > "$js"
 }
 
+# firefox copies every user.js pref that differs from its default into prefs.js, so removing user.js alone
+# leaves them set. drop those lines from prefs.js, then delete user.js
 uninstall_userjs() {
-  restore "$profile/user.js"
+  local js=$profile/user.js prefs=$profile/prefs.js
+  if [[ -f $js && -f $prefs ]]; then
+    pgrep -xi firefox > /dev/null && { echo "close firefox first, it rewrites prefs.js on exit" >&2; exit 1; }
+    grep -ho '^user_pref("[^"]*",' "$js" > "$tmp/ours"
+    [[ -f $prefs.bak ]] || cp "$prefs" "$prefs.bak"
+    grep -Fv -f "$tmp/ours" "$prefs" > "$tmp/prefs.js" || true
+    cp "$tmp/prefs.js" "$prefs"
+  fi
+  rm -f "$js"
 }

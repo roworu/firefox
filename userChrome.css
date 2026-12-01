@@ -22,11 +22,15 @@
   display: none !important;
 }
 
-/* No revamp outline/shadow around the sidebar, it shows as a line above tst */
+/* No revamp outline/shadow around the sidebar, it shows as a line above tst.
+   Same top corners as #sidebar-box, with the header hidden the browser sits on its edge and its square corner pokes
+   out; firefox only does this when the launcher is shown */
 
 #sidebar {
   outline: none !important;
   box-shadow: none !important;
+  border-start-start-radius: var(--sidebar-box-start-start-radius) !important;
+  border-start-end-radius: var(--sidebar-box-start-end-radius) !important;
 }
 
 /* Opaque sidebar color, tst's tab bar is transparent and shows it. nova's own toolbar color is translucent and the

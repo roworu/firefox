@@ -2,11 +2,13 @@
    install.sh hands this file to TST through policies.json, firefox can't load it itself */
 
 /* Transparent tab bar, so the sidebar color comes from firefox's #sidebar-box and can't drift from it.
-   Taller tabs, about as tall as the nav-bar, tst sizes a tab from its vertical padding */
+   Taller tabs, about as tall as the nav-bar, tst sizes a tab from its vertical padding.
+   Tabs rounded like firefox's content area corner (border-radius-medium), nova's pill button radius doesn't match it */
 
 :root.sidebar {
   --tabbar-bg: transparent !important;
   --tab-vertical-padding: 0.575em !important;
+  --toolbarbutton-border-radius: var(--border-radius-medium) !important;
 }
 
 #background::after {

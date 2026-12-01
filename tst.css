@@ -1,9 +1,6 @@
-/* Tree Style Tab user styles for its nova style, which follows firefox's own nova tab colors, icons and hover.
-   install.sh hands this file to TST through policies.json, firefox can't load it itself */
+/* tst user styles for its nova style, install.sh passes them through policies.json */
 
-/* Transparent tab bar, so the sidebar color comes from firefox's #sidebar-box and can't drift from it.
-   Taller tabs, about as tall as the nav-bar, tst sizes a tab from its vertical padding.
-   Tabs rounded like firefox's content area corner (border-radius-medium), nova's pill button radius doesn't match it */
+/* transparent tab bar, taller tabs, rounded like firefox's content area */
 
 :root.sidebar {
   --tabbar-bg: transparent !important;
@@ -15,19 +12,26 @@
   display: none !important;
 }
 
-/* The closebox shows up on hover and would squeeze the sound button */
+/* the hover closebox would squeeze the sound button */
 
 tab-sound-button {
   flex-shrink: 0 !important;
 }
 
-/* Hide the "open a new tab as..." arrow next to the new tab button */
+/* hide the arrow next to the new tab button */
 
 .newtab-action-selector-anchor {
   display: none !important;
 }
 
-/* Closebox only when the cursor is on it. opacity, not display, so it still takes the hover */
+/* line between the tabs and the new tab button */
+
+.newtab-button-box {
+  border-block-start: 1px solid color-mix(in srgb, currentColor 15%, transparent) !important;
+  margin: 4px 4px 0 !important;
+}
+
+/* closebox only on hover, opacity keeps it hoverable */
 
 tab-closebox:not(:hover) {
   opacity: 0 !important;

@@ -1,4 +1,4 @@
-/* New tab and home page in neutral system colors, firefox's own grays are tinted purple (#1c1b22 and the like) */
+/* new tab and home page in neutral system colors, not firefox's purple grays */
 
 @-moz-document url("about:newtab"), url("about:home") {
   :root {
@@ -6,7 +6,7 @@
     --background-color-box: color-mix(in srgb, CanvasText 6%, Canvas) !important;
   }
 
-  /* Only the pinned sites, centered on the page: no logo or search box */
+  /* only the pinned sites, centered */
 
   .logo-and-wordmark-wrapper,
   .logo-and-wordmark,

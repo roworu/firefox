@@ -1,30 +1,29 @@
-/* Hide native horizontal tabs (tree style tab in sidebar replaces them) */
+/* hide horizontal tabs, tst replaces them */
 
 #TabsToolbar {
   visibility: collapse !important;
 }
 
-/* Show nav-bar's own min/max/close buttons, firefox only does this when tabs are hidden natively */
+/* window buttons on the nav-bar, firefox only shows them there without tabs */
 
 :root[customtitlebar] #navigator-toolbox > #nav-bar > .titlebar-buttonbox-container {
   display: flex !important;
 }
 
-/* Let empty nav-bar space drag the window */
+/* empty nav-bar space drags the window */
 
 :root[customtitlebar] #nav-bar {
   -moz-window-dragging: drag;
 }
 
-/* Hide sidebar panel header (tst/bitwarden title and switcher), firefox 160 renders it in browser.xhtml */
+/* hide the sidebar panel header */
 
 #sidebar-panel-header {
   display: none !important;
 }
 
-/* No revamp outline/shadow around the sidebar, it shows as a line above tst.
-   Same top corners as #sidebar-box, with the header hidden the browser sits on its edge and its square corner pokes
-   out; firefox only does this when the launcher is shown */
+/* no outline or shadow, it shows as a line above tst. rounded like #sidebar-box, or its square corner pokes out
+   without the header */
 
 #sidebar {
   outline: none !important;
@@ -33,8 +32,7 @@
   border-start-end-radius: var(--sidebar-box-start-end-radius) !important;
 }
 
-/* Opaque sidebar color, tst's tab bar is transparent and shows it. nova's own toolbar color is translucent and the
-   gtk sidebar color is too dark on light themes */
+/* opaque sidebar color, nova's toolbar color is translucent and gtk's is too dark on light themes */
 
 #sidebar-box {
   --sidebar-background-color: light-dark(white, color-mix(in srgb, -moz-dialog 85%, white));
@@ -47,13 +45,13 @@
   }
 }
 
-/* Tst sidebar can shrink to just favicons, firefox's own minimum is 14em; no width here so the splitter's inline width can resize it */
+/* tst can shrink to favicons, firefox's minimum is 14em */
 
 #sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] {
   min-width: 32px !important;
 }
 
-/* 1px resize line with a 7px grab area, negative margins keep the extra width off the layout */
+/* 1px splitter with a 7px grab area */
 
 .sidebar-splitter {
   width: 7px !important;
@@ -65,7 +63,7 @@
   z-index: 1;
 }
 
-/* Hide urlbar extras and the context menu's icon row */
+/* hide urlbar extras and the context menu's icon row */
 
 #tracking-protection-icon-container,
 #identity-box[pageproxystate="invalid"],
@@ -80,15 +78,56 @@
   display: none !important;
 }
 
-/* No line between toolbox and content */
+/* no line between toolbox and content */
 
 #navigator-toolbox {
   border: none !important;
 }
 
-/* No slide animation on the bookmarks bar, with "only show on new tab" the content area sometimes keeps its old
-   size after it slides in and the page ends up under it */
+/* no bookmarks bar slide, it could leave the page under the bar */
 
 #PersonalToolbar {
   transition: none !important;
+}
+
+/* roomier bookmarks than compact density */
+
+toolbarbutton.bookmark-item:not(.subviewbutton) {
+  margin: 3px 2px !important;
+  padding: 6px 8px !important;
+}
+
+#PlacesToolbarItems > .bookmark-item > .toolbarbutton-icon[label]:not([label=""]) {
+  margin-inline-end: 6px !important;
+}
+
+/* bookmarks bar pinned above the content area, beside the sidebar. stays in the toolbox in fullscreen and customize
+   mode */
+
+#tabbrowser-tabbox {
+  anchor-name: --content-area;
+}
+
+:root:not([inDOMFullscreen], [fullscreenNavToolboxHidden], [customizing]) {
+  --bookmarks-height: 34px;
+
+  #PersonalToolbar:not([collapsed]) {
+    position: fixed !important;
+    position-anchor: --content-area;
+    inset-block-end: anchor(top);
+    inset-inline: anchor(start) anchor(end);
+    height: var(--bookmarks-height) !important;
+    padding-inline: 8px !important;
+    /* #browser already draws the translucent toolbar color, twice is darker */
+    background: none !important;
+  }
+
+  &:has(#PersonalToolbar:not([collapsed])) #tabbrowser-tabbox {
+    margin-block-start: var(--bookmarks-height) !important;
+  }
+
+  /* above #browser, which painted over the bar */
+  #navigator-toolbox {
+    z-index: 3 !important;
+  }
 }

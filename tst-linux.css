@@ -1,5 +1,5 @@
-/* appended to tst.css on linux by install.sh, tabs less tall than on macos */
+/* appended to tst.css on linux, shorter tabs */
 
 :root.sidebar {
-  --tab-vertical-padding: 0.35em !important;
+  --tab-vertical-padding: 0.45em !important;
 }

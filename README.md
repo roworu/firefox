@@ -156,9 +156,10 @@ uBlock's EasyList Cookie companion.
 
 Everything the theme sets is in plain files: the css, `user-overrides.js`, `layout.json` and `policies.json`,
 plus the `*-kde` files for KDE.
-`install.sh` applies them with the scripts in `modules/`, in order: `profile.sh` picks the profile, `css.sh` copies
-the css, `userjs.sh` builds `user.js`, `policies.sh` writes the policies. Every change goes through `install.sh`,
-then a Firefox restart, policies and `user.js` are only read at startup.
+`install.sh` applies them with the scripts in `modules/`, which only define functions: `common.sh` has the shared
+setup, `profile.sh` `pick_profile`, `css.sh` `install_css`, `userjs.sh` `install_userjs` and `policies.sh`
+`install_policies`. Each module also has an `uninstall_*` function, which `uninstall.sh` calls to undo it.
+Every change goes through `install.sh`, then a Firefox restart, policies and `user.js` are only read at startup.
 Edit the repo, never the installed copies, the next run overwrites them. Keep the override lists above in sync.
 
 ### Adding things

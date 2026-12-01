@@ -77,7 +77,6 @@ $base = @($betterfox + '' + '// smoothfox: natural smooth scrolling' + $smooth) 
 }
 
 $js = Join-Path $ProfileDir 'user.js'
-Backup-Once $js
 Write-Text $js ((@($base) + '' + $overrides) -join "`n")
 
 # --- policies.json with tst.css added to tst's settings, merged into firefox's policies

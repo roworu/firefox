@@ -22,7 +22,10 @@ build_base() {
 install_policies() {
   policies_path
   # tst stores its user style sheet base64 encoded, split into 6kb chunks over 8 slots, unused slots stay empty
-  base64 < "$src/tst.css" | tr -d '\n' | fold -w 6144 > "$tmp/chunks"
+  # on linux tst-linux.css is appended, the media query for it doesn't apply in tst's user styles
+  local css=("$src/tst.css")
+  [[ $profile != "$HOME/Library/"* ]] && css+=("$src/tst-linux.css")
+  cat "${css[@]}" | base64 | tr -d '\n' | fold -w 6144 > "$tmp/chunks"
   [[ $(wc -l < "$tmp/chunks") -le 8 ]] || { echo "tst.css is too large for tree style tab" >&2; exit 1; }
   build_base
   jq --rawfile chunks "$tmp/chunks" '

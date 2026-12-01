@@ -9,14 +9,6 @@
   --tab-vertical-padding: 0.575em !important;
 }
 
-/* Less tall on linux */
-
-@media (-moz-platform: linux) {
-  :root.sidebar {
-    --tab-vertical-padding: 0.2em !important;
-  }
-}
-
 #background::after {
   display: none !important;
 }

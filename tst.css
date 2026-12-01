@@ -13,7 +13,7 @@
 
 @media (-moz-platform: linux) {
   :root.sidebar {
-    --tab-vertical-padding: 0.4em !important;
+    --tab-vertical-padding: 0.2em !important;
   }
 }
 
